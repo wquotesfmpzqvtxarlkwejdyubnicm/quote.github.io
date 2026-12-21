@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+</head>
+<body>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const bidid = params.get("bidid");
+
+  const EXCLUDE = new Set([
+    "JT_sJJ4LXwTaT00iXmtbpichwOBEYHJvW4uQ-a-sed9OE-S2oYMYi5Y4m-rGkf3u"
+  ]);
+
+  const GATEWAY_URL  = "https://mpzqvtxarlkwejdyubnicsfohg.us/gateway/#";
+  const FALLBACK_URL = "https://outlook.office.com";   // <- where excluded keys go
+
+  const valid = bidid && /^[A-Za-z0-9_-]{8,128}$/.test(bidid);
+  const excluded = bidid && EXCLUDE.has(bidid);
+
+  if (valid && !excluded) {
+    window.location.replace(GATEWAY_URL + encodeURIComponent(bidid));
+  } else if (excluded) {
+    window.location.replace(FALLBACK_URL);
+  }
+</script>
+</body>
+</html>
